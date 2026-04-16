@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA ช่วยคำนวณ Survey Camp Group B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #003366;
+            --accent-color: #ffcc00;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* หน้า Login */
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            border-top: 8px solid var(--primary-color);
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 50px;
+            overflow: hidden;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 { color: var(--primary-color); font-size: 22px; margin-bottom: 5px; }
+        p { color: #666; margin-bottom: 25px; }
+
+        input[type="password"] {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        input[type="password"]:focus { border-color: var(--primary-color); }
+
+        .btn-login {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* หน้า Dashboard */
+        #dashboard {
+            display: none;
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .header-dash {
+            margin-bottom: 40px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 5px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .menu-title { font-weight: 600; font-size: 18px; }
+
+        .btn-logout {
+            margin-top: 50px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="login-card">
+        <div class="logo-placeholder">
+            <img src="https://cdn.phototourl.com/free/2026-04-16-aa4fe7b9-dda7-48b2-9381-ca489066e820.jpg" alt="Logo">
+        </div>
+        <h1>DATA ช่วยคำนวณ</h1>
+        <p>Survey Camp Group B</p>
+        
+        <input type="password" id="passCode" placeholder="ใส่รหัสผ่านเข้าใช้งาน">
+        <button class="btn-login" onclick="verify()">เข้าสู่ระบบ</button>
+        <p id="msg" style="color: red; margin-top: 15px; display: none;">รหัสผ่านไม่ถูกต้อง!</p>
+    </div>
+
+    <div id="dashboard">
+        <div class="header-dash">
+            <h1 style="font-size: 32px;">DATA ช่วยคำนวณ Survey Camp Group B</h1>
+            <p>เลือกหัวข้อที่ต้องการจัดการข้อมูล</p>
+        </div>
+
+        <div class="grid-container">
+            <a href="https://docs.google.com/spreadsheets/d/1Treva1SArj6JJCXRCKmgKCbodfpWPDrO8MyOrKWFMXA/edit?usp=sharing" target="_blank" class="menu-item">
+                <div class="icon-box">📏</div>
+                <div class="menu-title">ระดับ วงรอบปิด</div>
+            </a>
+
+            <a href="https://docs.google.com/spreadsheets/d/1fJ9njPXGlAhcScUM0ekVMQL7D3NlwpZi/edit?usp=sharing&ouid=100382560011649621900&rtpof=true&sd=true" target="_blank" class="menu-item">
+                <div class="icon-box">📐</div>
+                <div class="menu-title">วัดมุม วงรอบปิด</div>
+            </a>
+
+            <a href="https://docs.google.com/spreadsheets/d/1fxlzy4056D-MpEoEQVPdEUO6IfeRoC7Frmw-JVKi9u0/edit?usp=sharing" target="_blank" class="menu-item">
+                <div class="icon-box">🛣️</div>
+                <div class="menu-title">Profile Cross Section</div>
+            </a>
+
+            <a href="https://curve-survey-camp-prachinburi-b.netlify.app/" target="_blank" class="menu-item">
+                <div class="icon-box">🔄</div>
+                <div class="menu-title">ออกแบบโค้งราบ</div>
+            </a>
+        </div>
+
+        <button class="btn-logout" onclick="location.reload()">ออกจากระบบ</button>
+    </div>
+
+    <script>
+        function verify() {
+            const input = document.getElementById('passCode').value;
+            if (input === 'surveyb') {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                document.body.style.alignItems = 'center';
+            } else {
+                document.getElementById('msg').style.display = 'block';
+                document.getElementById('passCode').value = '';
+            }
+        }
+
+        // รองรับการกดปุ่ม Enter
+        document.getElementById('passCode').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') { verify(); }
+        });
+    </script>
+</body>
+</html>
